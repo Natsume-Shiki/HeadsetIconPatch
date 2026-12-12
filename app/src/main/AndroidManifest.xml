@@ -17,9 +17,23 @@
             android:icon="@mipmap/ic_launcher"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/ic_launcher">
+            <!--
+                刻意不声明 CATEGORY_LAUNCHER：桌面与最近任务都不再出现本应用。
+
+                LSPosed 的「打开」按钮按三段顺序找入口（见 AppHelper.getSettingsIntent）：
+                  1. ACTION_MAIN + de.robv.android.xposed.category.MODULE_SETTINGS
+                  2. ACTION_MAIN + android.intent.category.INFO
+                  3. ACTION_MAIN + android.intent.category.LAUNCHER
+                这里给 1、2 两个入口，管理器照旧能一键打开设置页；
+                而桌面 Launcher 只认 CATEGORY_LAUNCHER，所以不会生成图标。
+            -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.INFO" />
             </intent-filter>
         </activity>
 
