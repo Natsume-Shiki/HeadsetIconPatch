@@ -2,9 +2,9 @@
 
 一个**最小 LSPosed 模块**，只做一件事：蓝牙耳机连接后点亮状态栏的无线耳机图标 `wireless_headset`，断开自动熄灭。
 
-> **当前版本 v2.1.1**：现代 Xposed API（`io.github.libxposed`，目标 API 102）+ 应用内延时设置（0–5 秒，0.5 秒步进，默认 2 秒）。不再读取任何外部配置文件。
+> **当前版本 v2.1.2**：现代 Xposed API（`io.github.libxposed`，目标 API 102）+ 应用内延时设置（0–5 秒，0.5 秒步进，默认 2 秒）。不再读取任何外部配置文件。
 >
-> 版本演进：v1.1 连接瞬间点亮→被系统冲掉；v1.4 用 500ms 循环保活硬熬（有效但费电）；v1.5 实测证实「延迟单次点亮即可常亮」；v1.6 加一次兜底补发；v1.7 把延迟做成外部配置文件；v1.8 验证「立即点亮」是否需要延时；v2.0 换成现代 API、延时收进 App 设置页；**v2.1 去掉配置文件，延时改为 0–5 秒 / 默认 2 秒，并补上应用图标；v2.1.1 把图标从矢量自适应图标换成多密度 PNG，修复部分桌面与最近任务不渲染图标的问题**。
+> 版本演进：v1.1 连接瞬间点亮→被系统冲掉；v1.4 用 500ms 循环保活硬熬（有效但费电）；v1.5 实测证实「延迟单次点亮即可常亮」；v1.6 加一次兜底补发；v1.7 把延迟做成外部配置文件；v1.8 验证「立即点亮」是否需要延时；v2.0 换成现代 API、延时收进 App 设置页；**v2.1 去掉配置文件，延时改为 0–5 秒 / 默认 2 秒，并补上应用图标；v2.1.1 把图标从矢量自适应图标换成多密度 PNG；v2.1.2 换成亮蓝底 + 白色耳机、带 alpha 圆角，解决深色底在深色桌面上看起来像空白的问题**。
 
 ## 为什么需要它
 
@@ -90,7 +90,7 @@ HSIconPatch: notifyAsUser done=true
 bash build_manual.sh
 ```
 
-产物：`HeadsetIconPatch-v2.1.1.apk`，签名使用 `app/release.keystore`（密码 `iconpatch123`，别名 `iconpatch`）。
+产物：`HeadsetIconPatch-v2.1.2.apk`，签名使用 `app/release.keystore`（密码 `iconpatch123`，别名 `iconpatch`）。
 
 编译期依赖 `io.github.libxposed:api:102.0.0`（不打包），运行期依赖 `io.github.libxposed:service:102.0.0` 与 `io.github.libxposed:interface:102.0.0`（打进 APK）。
 
@@ -98,4 +98,4 @@ bash build_manual.sh
 
 ## 来源
 
-图标点亮机制来自 [RosePods](https://github.com/shiwushuifeng/RosePods) 的 `MiuiHeadsetUi.setHeadsetIcon()` 与通知实现；现代 API 迁移参考 [libxposed/api](https://github.com/libxposed/api)、[libxposed/service](https://github.com/libxposed/service) 与 LSPosed 官方指南。应用图标为本项目自绘的头戴耳机图形，导出为 mdpi–xxxhdpi 五档 PNG（48/72/96/144/192 px），桌面与最近任务都能取到。
+图标点亮机制来自 [RosePods](https://github.com/shiwushuifeng/RosePods) 的 `MiuiHeadsetUi.setHeadsetIcon()` 与通知实现；现代 API 迁移参考 [libxposed/api](https://github.com/libxposed/api)、[libxposed/service](https://github.com/libxposed/service) 与 LSPosed 官方指南。应用图标为本项目自绘的头戴耳机图形，导出为 mdpi–xxxhdpi 五档 PNG（48/72/96/144/192 px），带 alpha 圆角与亮蓝渐变底，深色与浅色桌面都能看清。
