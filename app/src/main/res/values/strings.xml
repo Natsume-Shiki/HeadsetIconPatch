@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">耳机图标补丁</string>
+    <string name="module_description">连接蓝牙耳机时点亮状态栏的无线耳机图标，断开自动熄灭。延迟可在应用内调整（0–5 秒）。仅作用于 com.android.bluetooth。</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 白色头戴耳机轮廓：头带 + 左右耳罩。整体缩到 0.92 并居中，留出 adaptive icon 的裁切余量。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.92"
+        android:scaleY="0.92"
+        android:translateY="-2">
+
+        <!-- 头带 -->
+        <path
+            android:pathData="M32,58 C32,33 76,33 76,58"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="7"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+
+        <!-- 左耳罩 -->
+        <path
+            android:pathData="M24,56h10a5,5 0 0 1 5,5v13a5,5 0 0 1 -5,5h-10a5,5 0 0 1 -5,-5v-13a5,5 0 0 1 5,-5z"
+            android:fillColor="#FFFFFFFF" />
+
+        <!-- 右耳罩 -->
+        <path
+            android:pathData="M74,56h10a5,5 0 0 1 5,5v13a5,5 0 0 1 -5,5h-10a5,5 0 0 1 -5,-5v-13a5,5 0 0 1 5,-5z"
+            android:fillColor="#FFFFFFFF" />
+    </group>
+</vector>

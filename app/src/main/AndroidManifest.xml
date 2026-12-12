@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.headseticonpatch">
+
+    <application
+        android:name=".App"
+        android:allowBackup="false"
+        android:description="@string/module_description"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 现代 Xposed API 的框架服务入口：LSPosed 通过它把 XposedService 交给模块 App -->
+        <provider
+            android:name="io.github.libxposed.service.XposedProvider"
+            android:authorities="com.example.headseticonpatch.XposedService"
+            android:directBootAware="true"
+            android:exported="true" />
+
+    </application>
+
+</manifest>

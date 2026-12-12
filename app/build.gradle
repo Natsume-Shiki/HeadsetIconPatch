@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.headseticonpatch'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.example.headseticonpatch'
+        minSdk 29
+        targetSdk 35
+        versionCode 10
+        versionName '2.0.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('release.keystore')
+            storePassword 'iconpatch123'
+            keyAlias 'iconpatch'
+            keyPassword 'iconpatch123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    packaging {
+        resources {
+            // 现代 Xposed API 的模块声明必须原样进 APK
+            merges += ['META-INF/xposed/*']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // 现代 Xposed API：仅编译期使用，运行时由 LSPosed 提供
+    compileOnly 'io.github.libxposed:api:102.0.0'
+    // 与 LSPosed 框架服务通信（remote preferences），需要打进 APK
+    implementation 'io.github.libxposed:service:102.0.0'
+}

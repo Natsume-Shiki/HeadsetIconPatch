@@ -1,0 +1,14 @@
+# 构建产物
+*.apk
+*.idsig
+*.aab
+*.sha256
+
+# 历史备份文件
+*.javabak
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+*.iml
+build/
