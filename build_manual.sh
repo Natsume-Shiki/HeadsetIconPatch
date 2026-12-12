@@ -20,10 +20,10 @@ RES=$PROJ/src/main/res
 RESOURCES=$PROJ/src/main/resources
 MANIFEST=$PROJ/src/main/AndroidManifest.xml
 KEYSTORE=$PROJ/release.keystore
-OUT=$ROOT/HeadsetIconPatch-v2.1.3.apk
+OUT=$ROOT/HeadsetIconPatch-v2.2.0.apk
 
-VERSION_CODE=14
-VERSION_NAME=2.1.3
+VERSION_CODE=15
+VERSION_NAME=2.2.0
 
 rm -rf "$BUILD" && mkdir -p "$BUILD"/{compiled,dex,classes,unsigned}
 

@@ -82,5 +82,46 @@
             android:textColor="?android:attr/textColorSecondary"
             android:textSize="14sp" />
 
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="30dp"
+            android:background="?android:attr/listDivider" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:text="蓝牙服务"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingExtra="3dp"
+            android:text="重启会断开当前耳机，约 5–10 秒后自动回连。改了延时想马上生效，用这个比重启手机快，也不用等耳机重连。"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/restart_bluetooth"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="48dp"
+            android:text="重启蓝牙服务" />
+
+        <TextView
+            android:id="@+id/restart_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingExtra="3dp"
+            android:text="需要 root；首次使用请在弹出的授权框里允许。"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="13sp" />
+
     </LinearLayout>
 </ScrollView>
